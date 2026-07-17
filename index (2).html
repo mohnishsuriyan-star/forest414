@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freshers Party Poster</title>
+    <style>
+        /* Base Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --forest-dark: #071a12;
+            --forest-mid: #0d3224;
+            --forest-light: #1b4d3e;
+            --emerald: #2bb673;
+            --gold: #f39c12;
+            --light-gold: #f1c40f;
+        }
+
+        body, html {
+            height: 100%;
+            overflow: hidden;
+            background: var(--forest-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Poster Container */
+        .poster-container {
+            position: relative;
+            width: 600px;
+            height: 850px;
+            background: linear-gradient(to bottom, var(--forest-dark), var(--forest-mid), var(--forest-light));
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(43, 182, 115, 0.2);
+            border: 4px solid var(--emerald);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        /* --- BACKGROUND ANIMATIONS --- */
+
+        /* Forest Layer (Swaying Trees) */
+        .tree-layer {
+            position: absolute;
+            bottom: -10px;
+            width: 110%;
+            height: 250px;
+            opacity: 0.3;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            pointer-events: none;
+            z-index: 1;
+            animation: sway 6s ease-in-out infinite alternate;
+        }
+
+        .tree {
+            width: 0;
+            height: 0;
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 180px solid var(--forest-dark);
+        }
+
+        @keyframes sway {
+            0% { transform: translateX(-10px) rotate(-1deg); }
+            100% { transform: translateX(10px) rotate(1deg); }
+        }
+
+        /* Magical Mist/Glow */
+        .mist {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(43, 182, 115, 0.15) 0%, transparent 60%);
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            animation: pulse-glow 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            0% { opacity: 0.6; transform: translate(-50%, -50%) scale(0.9); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        /* Drifting Fireflies */
+        .fireflies {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .firefly {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--light-gold);
+            border-radius: 50%;
+            box-shadow: 0 0 10px 4px var(--light-gold);
+            animation: drift var(--duration) ease-in-out infinite alternate, 
+                       blink 1.5s ease-in-out infinite alternate;
+        }
+
+        /* Individual Firefly Customizations using CSS Variables */
+        .f1 { left: 15%; top: 20%; --duration: 7s; animation-delay: 0.5s; }
+        .f2 { left: 80%; top: 35%; --duration: 9s; animation-delay: 1.2s; }
+        .f3 { left: 45%; top: 60%; --duration: 6s; animation-delay: 0s; }
+        .f4 { left: 25%; top: 75%; --duration: 8s; animation-delay: 2s; }
+        .f5 { left: 70%; top: 15%; --duration: 10s; animation-delay: 0.8s; }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(30px, -40px); }
+        }
+
+        @keyframes blink {
+            0% { opacity: 0.2; }
+            100% { opacity: 1; }
+        }
+
+        /* --- CONTENT TYPOGRAPHY --- */
+        .poster-content {
+            position: relative;
+            z-index: 3; /* Above animations */
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .header {
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--emerald);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .main-title {
+            margin-top: 20px;
+        }
+
+        .sub-title {
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .title-glow {
+            font-family: 'Georgia', serif;
+            font-size: 64px;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-style: italic;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3), 
+                         0 0 20px var(--emerald), 
+                         0 0 30px var(--emerald);
+            animation: text-glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes text-glow {
+            0% { text-shadow: 0 0 10px rgba(255,255,255,0.3), 0 0 20px var(--emerald); }
+            100% { text-shadow: 0 0 20px rgba(255,255,255,0.6), 0 0 40px var(--emerald), 0 0 50px var(--gold); }
+        }
+
+        .theme-tag {
+            background: rgba(43, 182, 115, 0.15);
+            border: 1px solid var(--emerald);
+            padding: 8px 20px;
+            border-radius: 20px;
+            color: var(--light-gold);
+            display: inline-block;
+            margin-top: 20px;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .details-box {
+            background: rgba(7, 26, 18, 0.6);
+            backdrop-filter: blur(5px);
+            border-radius: 12px;
+            padding: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin: 40px 0;
+        }
+
+        .detail-item {
+            color: #e0e0e0;
+            font-size: 16px;
+            margin: 10px 0;
+            letter-spacing: 1px;
+        }
+
+        .detail-item strong {
+            color: var(--gold);
+        }
+
+        .footer-cta {
+            margin-bottom: 10px;
+        }
+
+        .cta-btn {
+            background: linear-gradient(45deg, var(--emerald), #1e7e52);
+            color: white;
+            border: none;
+            padding: 14px 36px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 5px 15px rgba(43, 182, 115, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(243, 156, 18, 0.4);
+            background: linear-gradient(45deg, #1e7e52, var(--gold));
+        }
+
+        .footer-note {
+            color: #888;
+            font-size: 12px;
+            margin-top: 15px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="poster-container">
+        <!-- Ambient Animated Background Elements -->
+        <div class="mist"></div>
+        
+        <div class="fireflies">
+            <div class="firefly f1"></div>
+            <div class="firefly f2"></div>
+            <div class="firefly f3"></div>
+            <div class="firefly f4"></div>
+            <div class="firefly f5"></div>
+        </div>
+
+        <div class="tree-layer">
+            <div class="tree" style="height: 160px; opacity: 0.5;"></div>
+            <div class="tree" style="height: 220px; opacity: 0.8;"></div>
+            <div class="tree" style="height: 190px; opacity: 0.6;"></div>
+            <div class="tree" style="height: 240px; opacity: 0.9;"></div>
+            <div class="tree" style="height: 170px; opacity: 0.4;"></div>
+        </div>
+
+        <!-- Poster Core Text/Content -->
+        <div class="poster-content">
+            
+            <div class="header">
+                The Department of Computer Science Proudly Welcomes You
+            </div>
+
+            <div class="main-title">
+                <div class="sub-title">Annual Freshers Bash</div>
+                <div class="title-glow">Enchanted</div>
+                <div class="theme-tag">Theme: Into The Deep Woods</div>
+            </div>
+
+            <div class="details-box">
+                <div class="detail-item">📅 <strong>DATE:</strong> Friday, October 9th, 2026</div>
+                <div class="detail-item">⏰ <strong>TIME:</strong> 6:00 PM Onwards</div>
+                <div class="detail-item">📍 <strong>VENUE:</strong> Oakridge Grand Ballroom & Gardens</div>
+            </div>
+
+            <div class="footer-cta">
+                <button class="cta-btn">Claim Your Pass</button>
+                <div class="footer-note">Free Entry for Batch of 2026 • Registration Mandatory</div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
